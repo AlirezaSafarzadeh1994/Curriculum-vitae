@@ -10,7 +10,7 @@
   <meta property="og:description" content="6+ years in fintech analytics, transaction monitoring, predictive modeling, business intelligence, data warehousing, and KPI dashboards." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/og-card.svg" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#faf7ef" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
@@ -31,129 +31,127 @@
   }
   </script>
 </head>
-<body>
-  <div id="top" class="top-anchor" aria-hidden="true"></div>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <nav class="nav container" aria-label="Primary navigation">
-      <a class="brand" href="#top" aria-label="Alireza Safarzadeh home">
-        <span class="brand-mark">AS</span>
-        <span>Alireza Safarzadeh</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-      <div class="nav-links" id="nav-links">
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
+  <header>
+    <nav class="container" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Alireza Safarzadeh home">AS<span>.</span></a>
+      <button id="menu" aria-controls="links" aria-expanded="false">Menu</button>
+      <div id="links">
         <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
         <a href="#education">Education</a>
-        <a href="#publications">Publications</a>
+        <a href="#publications">Research</a>
         <a href="#contact">Contact</a>
-        <button class="theme-toggle" type="button" aria-label="Switch theme">🌙</button>
       </div>
+      <button id="theme" aria-label="Switch to dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.2 9.2 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+      </button>
     </nav>
   </header>
-
   <main id="main">
-    <section class="hero section">
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">Data Scientist / BI Developer</p>
-          <h1>Building reliable data systems, BI dashboards, and machine-learning solutions.</h1>
-          <p class="hero-text">
-            I am a Data Scientist and BI Developer with 6+ years of experience in fintech analytics, transaction monitoring,
-            predictive modeling, business intelligence, data warehousing, ETL automation, and KPI reporting.
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="assets/Alireza_Safarzadeh_DataScience_CV.pdf" download>Download CV</a>
-            <a class="button secondary" href="#contact">Contact me</a>
-          </div>
-        </div>
-
-        <aside class="hero-card reveal" aria-label="Profile highlights">
-          <div class="avatar" aria-hidden="true">AS</div>
-          <h2>Alireza Safarzadeh</h2>
-          <p>BI Developer at Arzesh Afarinan Fadak Holding Co.</p>
-          <dl class="quick-facts">
-            <div>
-              <dt>Experience</dt>
-              <dd>6+ years</dd>
-            </div>
-            <div>
-              <dt>Focus</dt>
-              <dd>BI, Data Warehousing, ML</dd>
-            </div>
-            <div>
-              <dt>Location</dt>
-              <dd>Tehran, Iran</dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section compact">
-      <div class="container stats-grid reveal">
-        <article>
-          <strong>BI & Data Warehousing</strong>
-          <span>Dimensional models, fact/dimension design, Power BI dashboards, KPI reporting</span>
-        </article>
-        <article>
-          <strong>Production Analytics</strong>
-          <span>ETL automation, banking reliability KPIs, SLA reports, transaction monitoring</span>
-        </article>
-        <article>
-          <strong>Machine Learning</strong>
-          <span>ATM status prediction, churn modeling, segmentation pipelines, model fusion</span>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="skills">
-      <div class="container two-column">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Core Skills</p>
-          <h2>Technical toolkit</h2>
-          <p>Tools and methods I use to transform operational data into measurable business, reliability, and performance outcomes.</p>
-        </div>
-        <div class="skill-groups reveal">
-          <div class="skill-group">
-            <h3>Programming</h3>
-            <p>Python, SQL, MATLAB</p>
-          </div>
-          <div class="skill-group">
-            <h3>BI & Data Warehousing</h3>
-            <p>Dimensional modeling, fact/dimension design, Power BI dashboards, KPI reporting</p>
-          </div>
-          <div class="skill-group">
-            <h3>Data Engineering</h3>
-            <p>ETL pipelines, SSIS, Selenium, BeautifulSoup/bs4, log processing, Oracle/SQL Server views, batch automation</p>
-          </div>
-          <div class="skill-group">
-            <h3>Machine Learning</h3>
-            <p>Random Forest, GBM, LightGBM, CatBoost, SHAP, cross-validation, feature engineering</p>
-          </div>
-          <div class="skill-group">
-            <h3>Deep Learning</h3>
-            <p>TensorFlow/Keras, UNet, UNet++, CNN segmentation, mixed precision, EMA, TTA</p>
-          </div>
-          <div class="skill-group">
-            <h3>Visualization & Domains</h3>
-            <p>Power BI, Matplotlib, Seaborn, Plotly · Fintech, holding/subsidiary monitoring, ATM reliability, medical imaging</p>
-          </div>
+    <section class="container hero">
+      <div>
+        <h1>Alireza <em>Safarzadeh</em></h1>
+        <p class="role">Data Scientist &amp; BI Developer</p>
+        <p class="intro">I build data warehouses, dashboards, and predictive models for banking and enterprise teams.</p>
+        <div class="actions">
+          <a href="assets/Alireza_Safarzadeh_DataScience_CV.pdf" download>Download CV <span>↓</span></a>
+          <a href="#projects">View projects <span>↘</span></a>
         </div>
       </div>
+      <canvas aria-hidden="true"></canvas>
     </section>
 
-    <section class="section alt" id="experience">
+    <section id="projects" class="container">
+      <h2>Selected <em>projects</em></h2>
+      <details class="project">
+        <summary><small>01</small><strong>Switch & Core Banking Reliability Analytics</strong><span class="preview" aria-hidden="true"></span></summary>
+        <div class="description">
+          <div class="date">2019 - Dec 2025</div>
+          <p>Analyzed switch and core banking logs to measure uptime, downtime, outage frequency, failure patterns, availability, MTTR, MTTF, and transaction impact.</p>
+          <div class="tags"><span>Reliability</span><span>ETL</span><span>SLA</span></div>
+        </div>
+      </details>
+      <details class="project">
+        <summary><small>02</small><strong>ISEPS: Customer Churn Prediction</strong><span class="preview" aria-hidden="true"></span></summary>
+        <div class="description">
+          <div class="date">2024 - 2025</div>
+          <p>Built a stacked ensemble using RF, GBM, LightGBM, and CatBoost with engineered RFM, engagement, and anomaly features, improving F1-score to 95%.</p>
+          <div class="tags"><span>Churn</span><span>SHAP</span><span>ADASYN</span></div>
+        </div>
+      </details>
+      <details class="project">
+        <summary><small>03</small><strong>Brain Tumor Segmentation with Multi-Model Fusion</strong><span class="preview" aria-hidden="true"></span></summary>
+        <div class="description">
+          <div class="date">2024 - Present</div>
+          <p>Implemented semantic segmentation with UNet, UNet++, DeepLab, and MobileNet. Built a UNet-based fusion refiner reaching Dice = 0.852 and IoU = 0.743.</p>
+          <div class="tags"><span>TensorFlow</span><span>UNet</span><span>Segmentation</span></div>
+        </div>
+      </details>
+      <details class="more"><summary>More projects (6)</summary>
+      <details class="project">
+        <summary><small>04</small><strong>Holding Performance Data Warehouse & BI Dashboards</strong><span class="preview" aria-hidden="true"></span></summary>
+        <div class="description">
+          <div class="date">Dec 2025 - Present</div>
+          <p>Designed a dimensional data warehouse with fact and dimension tables, built web-crawling pipelines using Selenium and BeautifulSoup, developed SSIS ETL packages, and created Power BI dashboards for holding-company KPI monitoring.</p>
+          <div class="tags"><span>Power BI</span><span>SSIS</span><span>Data Warehouse</span></div>
+        </div>
+      </details>
+      <details class="project">
+        <summary><small>05</small><strong>ATM Status Error Reduction with ML</strong><span class="preview" aria-hidden="true"></span></summary>
+        <div class="description">
+          <div class="date">Nov 2019 - Dec 2025</div>
+          <p>Parsed ATM journal text files at scale, engineered interval-based features, evaluated ensemble models, and integrated predictions into an operational dashboard.</p>
+          <div class="tags"><span>LightGBM</span><span>CatBoost</span><span>Dashboard</span></div>
+        </div>
+      </details>
+      <details class="project">
+        <summary><small>06</small><strong>e-Government API Performance & Reliability Analytics</strong><span class="preview" aria-hidden="true"></span></summary>
+        <div class="description">
+          <div class="date">2020 - Dec 2025</div>
+          <p>Monitored high-volume national verification API logs for availability, timeout frequency, error rates, latency, SLA compliance, and degradation patterns.</p>
+          <div class="tags"><span>API Analytics</span><span>Latency</span><span>Compliance</span></div>
+        </div>
+      </details>
+      <details class="project">
+        <summary><small>07</small><strong>Automated ATM Network Quality Reporting</strong><span class="preview" aria-hidden="true"></span></summary>
+        <div class="description">
+          <div class="date">Sep 2021 - Dec 2025</div>
+          <p>Designed ETL pipelines for SQL/Oracle views and automated monthly KPI computation for availability, MTTR, and MTTF reporting.</p>
+          <div class="tags"><span>SQL</span><span>Oracle</span><span>MATLAB</span></div>
+        </div>
+      </details>
+      <details class="project">
+        <summary><small>08</small><strong>Peak Transaction Forecasting</strong><span class="preview" aria-hidden="true"></span></summary>
+        <div class="description">
+          <div class="date">Jan 2024 - Mar 2024</div>
+          <p>Analyzed historical March transaction patterns, engineered temporal and seasonal features, and selected Cubic SVM for peak forecasting.</p>
+          <div class="tags"><span>Forecasting</span><span>SVM</span><span>Time Series</span></div>
+        </div>
+      </details>
+      <details class="project">
+        <summary><small>09</small><strong>Interactive RTGS Transaction Analyzer</strong><span class="preview" aria-hidden="true"></span></summary>
+        <div class="description">
+          <div class="date">Jan 2022 - Mar 2022</div>
+          <p>Developed a MATLAB UI for selecting banks and visualizing RTGS transaction volumes using dynamic race charts.</p>
+          <div class="tags"><span>MATLAB UI</span><span>RTGS</span><span>Visualization</span></div>
+        </div>
+      </details>
+      </details>
+    </section>
+
+    <section class="section" id="experience">
       <div class="container">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Industry Experience</p>
+        <div class="section-heading">
+          <p class="eyebrow">6+ years</p>
           <h2>Experience</h2>
           <p>BI development, fintech analytics, operational reliability reporting, and production-focused data science.</p>
         </div>
 
-        <div class="timeline reveal">
+        <div class="timeline">
           <article class="timeline-item">
             <div class="timeline-date">Dec 2025 - Present</div>
             <div class="timeline-content">
@@ -186,92 +184,54 @@
       </div>
     </section>
 
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Selected Work</p>
-          <h2>Projects</h2>
+    <section class="section" id="skills">
+      <div class="container two-column">
+        <div class="section-heading">
+          <p class="eyebrow">Core Skills</p>
+          <h2>Technical toolkit</h2>
+          <p>Tools and methods I use to transform operational data into measurable business, reliability, and performance outcomes.</p>
         </div>
-
-        <div class="cards-grid">
-          <article class="project-card reveal featured">
-            <div class="card-topline">Dec 2025 - Present</div>
-            <h3>Holding Performance Data Warehouse & BI Dashboards</h3>
-            <p>Designed a dimensional data warehouse with fact and dimension tables, built web-crawling pipelines using Selenium and BeautifulSoup, developed SSIS ETL packages, and created Power BI dashboards for holding-company KPI monitoring.</p>
-            <div class="tags"><span>Power BI</span><span>SSIS</span><span>Data Warehouse</span></div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="card-topline">2019 - Dec 2025</div>
-            <h3>Switch & Core Banking Reliability Analytics</h3>
-            <p>Analyzed switch and core banking logs to measure uptime, downtime, outage frequency, failure patterns, availability, MTTR, MTTF, and transaction impact.</p>
-            <div class="tags"><span>Reliability</span><span>ETL</span><span>SLA</span></div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="card-topline">2020 - Dec 2025</div>
-            <h3>e-Government API Performance & Reliability Analytics</h3>
-            <p>Monitored high-volume national verification API logs for availability, timeout frequency, error rates, latency, SLA compliance, and degradation patterns.</p>
-            <div class="tags"><span>API Analytics</span><span>Latency</span><span>Compliance</span></div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="card-topline">Nov 2019 - Dec 2025</div>
-            <h3>ATM Status Error Reduction with ML</h3>
-            <p>Parsed ATM journal text files at scale, engineered interval-based features, evaluated ensemble models, and integrated predictions into an operational dashboard.</p>
-            <div class="tags"><span>LightGBM</span><span>CatBoost</span><span>Dashboard</span></div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="card-topline">Sep 2021 - Dec 2025</div>
-            <h3>Automated ATM Network Quality Reporting</h3>
-            <p>Designed ETL pipelines for SQL/Oracle views and automated monthly KPI computation for availability, MTTR, and MTTF reporting.</p>
-            <div class="tags"><span>SQL</span><span>Oracle</span><span>MATLAB</span></div>
-          </article>
-
-          <article class="project-card reveal featured">
-            <div class="card-topline">2024 - Present</div>
-            <h3>Brain Tumor Segmentation with Multi-Model Fusion</h3>
-            <p>Implemented semantic segmentation with UNet, UNet++, DeepLab, and MobileNet. Built a UNet-based fusion refiner reaching Dice = 0.852 and IoU = 0.743.</p>
-            <div class="tags"><span>TensorFlow</span><span>UNet</span><span>Segmentation</span></div>
-          </article>
-
-          <article class="project-card reveal featured">
-            <div class="card-topline">2024 - 2025</div>
-            <h3>ISEPS: Customer Churn Prediction</h3>
-            <p>Built a stacked ensemble using RF, GBM, LightGBM, and CatBoost with engineered RFM, engagement, and anomaly features, improving F1-score to 95%.</p>
-            <div class="tags"><span>Churn</span><span>SHAP</span><span>ADASYN</span></div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="card-topline">Jan 2024 - Mar 2024</div>
-            <h3>Peak Transaction Forecasting</h3>
-            <p>Analyzed historical March transaction patterns, engineered temporal and seasonal features, and selected Cubic SVM for peak forecasting.</p>
-            <div class="tags"><span>Forecasting</span><span>SVM</span><span>Time Series</span></div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="card-topline">Jan 2022 - Mar 2022</div>
-            <h3>Interactive RTGS Transaction Analyzer</h3>
-            <p>Developed a MATLAB UI for selecting banks and visualizing RTGS transaction volumes using dynamic race charts.</p>
-            <div class="tags"><span>MATLAB UI</span><span>RTGS</span><span>Visualization</span></div>
-          </article>
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3>Programming</h3>
+            <p>Python, SQL, MATLAB</p>
+          </div>
+          <div class="skill-group">
+            <h3>BI & Data Warehousing</h3>
+            <p>Dimensional modeling, fact/dimension design, Power BI dashboards, KPI reporting</p>
+          </div>
+          <div class="skill-group">
+            <h3>Data Engineering</h3>
+            <p>ETL pipelines, SSIS, Selenium, BeautifulSoup/bs4, log processing, Oracle/SQL Server views, batch automation</p>
+          </div>
+          <div class="skill-group">
+            <h3>Machine Learning</h3>
+            <p>Random Forest, GBM, LightGBM, CatBoost, SHAP, cross-validation, feature engineering</p>
+          </div>
+          <div class="skill-group">
+            <h3>Deep Learning</h3>
+            <p>TensorFlow/Keras, UNet, UNet++, CNN segmentation, mixed precision, EMA, TTA</p>
+          </div>
+          <div class="skill-group">
+            <h3>Visualization & Domains</h3>
+            <p>Power BI, Matplotlib, Seaborn, Plotly · Fintech, holding/subsidiary monitoring, ATM reliability, medical imaging</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section alt" id="education">
+    <section class="section" id="education">
       <div class="container two-column">
-        <div class="section-heading reveal">
+        <div class="section-heading">
           <p class="eyebrow">Education</p>
           <h2>Academic background</h2>
         </div>
-        <div class="education-list reveal">
+        <div class="education-list">
           <article class="education-card">
             <h3>M.Sc. Electrical Engineering (Control)</h3>
             <p class="muted">University of Tehran · Sep 2018 - Feb 2022 · Tehran, Iran</p>
             <p>Thesis: Optimizing False Alarms in Automated Teller Machines (ATMs) with Data Fusion Methods.</p>
-            <p>Industry Partner: Pulseware Co.</p>
+            <p>Industry partner Pulseware Co.</p>
           </article>
           <article class="education-card">
             <h3>B.Sc. Electrical Engineering (Control)</h3>
@@ -287,32 +247,32 @@
 
     <section class="section" id="publications">
       <div class="container two-column">
-        <div class="section-heading reveal">
+        <div class="section-heading">
           <p class="eyebrow">Publications</p>
           <h2>Selected publications</h2>
         </div>
-        <div class="education-list reveal">
+        <div class="education-list">
           <article class="education-card publication-card">
             <h3>Adaptive Pattern Reconstruction Using Linear Regression for Improved TPS Anomaly Detection</h3>
             <p class="muted">A. Azarsina, A. Safarzadeh, M. R. Jamali, and A. H. Vahabie · ICCKE 2025</p>
-            <a href="https://doi.org/10.1109/ICCKE68588.2025.11273815" target="_blank" rel="noreferrer">DOI link</a>
+            <a href="https://doi.org/10.1109/ICCKE68588.2025.11273815" target="_blank" rel="noreferrer">Read paper ↗</a>
           </article>
           <article class="education-card publication-card">
             <h3>Enhancing Precision of Automated Teller Machines Network Quality Assessment</h3>
             <p class="muted">A. Safarzadeh, M. R. Jamali, and B. Moshiri · arXiv:2501.01067, 2025</p>
-            <a href="https://arxiv.org/abs/2501.01067" target="_blank" rel="noreferrer">arXiv link</a>
+            <a href="https://arxiv.org/abs/2501.01067" target="_blank" rel="noreferrer">Read preprint ↗</a>
           </article>
           <article class="education-card publication-card">
             <h3>Estimating the Trend of COVID-19 in Iran Before and After the Start of Vaccination</h3>
             <p class="muted">A. Safarzadeh, M. J. Heidarian, R. Sharifanfar, S. F. Haqiqi, and M. R. Jamali · IEEE CSCI 2021</p>
-            <a href="https://doi.org/10.1109/CSCI54926.2021.00251" target="_blank" rel="noreferrer">DOI link</a>
+            <a href="https://doi.org/10.1109/CSCI54926.2021.00251" target="_blank" rel="noreferrer">Read paper ↗</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section alt" id="contact">
-      <div class="container contact-card reveal">
+    <section class="section" id="contact">
+      <div class="container contact-card">
         <div>
           <p class="eyebrow">Contact</p>
           <h2>Let’s connect</h2>
@@ -330,7 +290,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>© <span id="year"></span> Alireza Safarzadeh. Built for GitHub Pages.</p>
+      <p>© <span id="year"></span> Alireza Safarzadeh. Tehran, Iran.</p>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>

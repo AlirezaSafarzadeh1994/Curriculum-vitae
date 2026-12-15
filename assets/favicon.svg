@@ -1,10 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="AS">
-  <defs>
-    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0" stop-color="#2563eb"/>
-      <stop offset="1" stop-color="#06b6d4"/>
-    </linearGradient>
-  </defs>
-  <rect width="120" height="120" rx="32" fill="url(#g)"/>
-  <text x="60" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="48" font-weight="800" fill="white">AS</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#faf7ef"/>
+  <text x="3" y="47" font-family="Georgia,serif" font-size="44" letter-spacing="-5" fill="#201e1b">AS</text>
+  <circle cx="55" cy="44" r="4" fill="#a94117"/>
 </svg>
