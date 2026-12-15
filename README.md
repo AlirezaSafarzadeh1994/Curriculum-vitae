@@ -1,76 +1,38 @@
-# Alireza Safarzadeh - CV Website
+# Alireza Safarzadeh · Data Scientist & BI Developer
 
-A clean, responsive GitHub Pages website generated from Alireza Safarzadeh's updated CV.
+[View my portfolio](https://alirezasafarzadeh1994.github.io/Curriculum-vitae/) · [Download my CV (PDF)](https://alirezasafarzadeh1994.github.io/Curriculum-vitae/assets/Alireza_Safarzadeh_DataScience_CV.pdf)
 
-## Files
+I build data warehouses, dashboards, and predictive models for banking and enterprise teams. This portfolio brings together nine projects, my professional experience, and research in reliability analytics and machine learning.
 
-```text
-.
-├── index.html
-├── styles.css
-├── script.js
-├── .nojekyll
-└── assets/
-    ├── Alireza_Safarzadeh_DataScience_CV.pdf
-    ├── favicon.svg
-    └── og-card.svg
+## Explore the portfolio
+
+- **Interactive graphics** — Switch between the Lorenz attractor, a particle wave, and a rotating point cloud. Move the pointer over the graphic to change the view, or pause the animation. The site respects reduced-motion preferences.
+- **[Selected projects](https://alirezasafarzadeh1994.github.io/Curriculum-vitae/#projects)** — Expand a project to see the methods and tools behind it. The churn and segmentation graphics show reported model scores. The banking trend is illustrative.
+- **[Research](https://alirezasafarzadeh1994.github.io/Curriculum-vitae/#publications)** — Follow DOI and arXiv links to three publications.
+
+## Preview locally
+
+The site uses HTML, CSS, and JavaScript. With Python 3 installed, run these commands in a terminal.
+
+```sh
+git clone https://github.com/AlirezaSafarzadeh1994/Curriculum-vitae.git
+cd Curriculum-vitae
+python -m http.server 5173 --bind 127.0.0.1
 ```
 
-## What this version includes
+Open [the local preview](http://127.0.0.1:5173/). No package installation or local build is required.
 
-- Updated headline: Data Scientist / BI Developer
-- New BI Developer experience at Arzesh Afarinan Fadak Holding Co.
-- Updated Pulseware dates ending Dec 2025
-- Added BI, data warehousing, SSIS, Power BI, Selenium, and BeautifulSoup skills
-- Added Holding Performance Data Warehouse & BI Dashboards project
-- Added three publication entries with DOI/arXiv links
-- Replaced the downloadable PDF CV in `assets/`
+## Update the site
 
-## How to publish with GitHub Pages
+| File | What to edit |
+| --- | --- |
+| [index.html](index.html) | Profile, project descriptions, experience, skills, education, publications, and contact links |
+| [styles.css](styles.css) | Light and dark themes, typography, and responsive layouts |
+| [script.js](script.js) | Canvas animations, project graphics and scores, navigation, and theme controls |
+| [assets/](assets/) | Downloadable CV, favicon, social preview, and local fonts with their licenses |
 
-### Option 1: Personal website URL
-Use this if you want the URL to be:
+When changing a model score, update both the description in `index.html` and its graphic in `script.js`. When replacing the CV, keep the existing PDF filename or update the download links in both the site and this README.
 
-```text
-https://AlirezaSafarzadeh1994.github.io/
-```
+## Deployment
 
-1. Create a new GitHub repository named exactly:
-
-```text
-AlirezaSafarzadeh1994.github.io
-```
-
-2. Upload all files in this folder to the root of that repository.
-3. Commit the files to the `main` branch.
-4. GitHub Pages should publish automatically. If it does not, go to:
-
-```text
-Settings → Pages → Build and deployment → Deploy from a branch → main / root
-```
-
-### Option 2: Project website URL
-Use this if you want a URL like:
-
-```text
-https://AlirezaSafarzadeh1994.github.io/cv/
-```
-
-1. Create any repository name, for example `cv`.
-2. Upload all files in this folder to the root of the repository.
-3. Go to:
-
-```text
-Settings → Pages → Build and deployment → Deploy from a branch → main / root
-```
-
-## How to edit
-
-- Update text content in `index.html`.
-- Update colors and layout in `styles.css`.
-- Replace the PDF in `assets/` if your CV changes.
-- Replace `assets/og-card.svg` if you want a custom social preview image.
-
-## Notes
-
-This project uses only static HTML, CSS, and JavaScript. No build step or package installation is required.
+Submit changes through a pull request targeting `main`. Once merged, the [GitHub Pages workflow](.github/workflows/jekyll-gh-pages.yml) builds the site with Jekyll and publishes it to the project URL. Check [deployment status](https://github.com/AlirezaSafarzadeh1994/Curriculum-vitae/actions/workflows/jekyll-gh-pages.yml) in GitHub Actions.
