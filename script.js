@@ -18,14 +18,17 @@ document.addEventListener('keydown', event => {
   }
 });
 
-// Decorative marks, deliberately without data labels or axes.
-document.querySelectorAll('.preview').forEach((element, index) => {
-  const paths = [
-    '<path d="M0 38l10-6 6 3 8-11 5 4 9-6 10 4 6-8 9 4 8-11 7 6 7-4 7 11 5-3 9 6 9-9 7 1 6-9 8 5 6-6 9 2 9-8"/><circle cx="160" cy="3" r="2" fill="currentColor"/>',
-    Array.from({length:20}, (_, i) => '<path stroke-width="5" d="M'+(i*8+4)+' 40v-'+(36*Math.exp(-i/8)+2)+'"/>').join(''),
-    Array.from({length:8}, (_, i) => '<ellipse cx="80" cy="20" rx="'+(16+i*8)+'" ry="'+(5+i*2)+'"/>').join('')
-  ];
-  if (paths[index]) element.innerHTML = '<svg viewBox="-3 -2 166 44" fill="none" stroke="var(--accent)" stroke-width="1.4">'+paths[index]+'</svg>';
+// These thumbnails illustrate the project subjects, not measured results.
+const charts = document.querySelectorAll('.featured .preview');
+const line = 'M0 101 L12 95 21 96 36 84 42 89 54 82 62 84 80 71 90 74 107 63 118 69 130 56 138 58 153 44 169 45 177 40 192 47 201 45 218 59 226 55 244 65 258 63 271 71 282 68 295 72 308 63 317 65 328 52 338 56 356 38 365 41 379 33 394 36 412 21 423 24 431 17 444 20 460 6';
+const area = '<path d="'+line+' V120 H0 Z" fill="url(#area)"/><path d="'+line+'" stroke="var(--accent)" stroke-width="2.5" fill="none"/>';
+const bars = Array.from({length:30}, (_, i) => {
+  const height = 105*Math.exp(-i/10)+4;
+  return '<rect x="'+(i*15.4)+'" y="'+(120-height)+'" width="11" height="'+height+'" rx="2" fill="url(#bars)"/>';
+}).join('');
+charts.forEach((element, index) => {
+  const id = index ? 'bars' : 'area';
+  element.innerHTML = '<svg viewBox="0 0 460 120"><defs><linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="var(--accent)" stop-opacity="'+(index ? 1 : .45)+'"/><stop offset="1" stop-color="var(--violet)" stop-opacity="'+(index ? .85 : 0)+'"/></linearGradient></defs>'+(index ? bars : area)+'</svg><span>Illustrative chart</span>';
 });
 
 const canvas = document.querySelector('canvas');
@@ -33,47 +36,48 @@ const ctx = canvas.getContext('2d');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let x = 0, y = 0, targetX = 0, targetY = 0, frame;
 let inView = false, lastTime = null, phase = 0;
-let ink, thread, end;
-
+// Project a rippling surface into a field of luminous points.
 function draw() {
-  const scale = canvas.width / 620;
-  ctx.setTransform(scale, 0, 0, scale, 0, 0);
-  ctx.clearRect(0, 0, 620, 400);
+  const w = canvas.width, h = canvas.height;
   const dark = root.dataset.theme === 'dark';
-  const gradient = ctx.createLinearGradient(45, 0, 570, 0);
-  gradient.addColorStop(0, dark ? thread : ink);
-  gradient.addColorStop(1, end);
-
-  // A family of closed figure-eight curves, twisted along the depth axis.
-  const count = canvas.clientWidth < 420 ? 14 : 22;
-  const twist = .45 + .3*x + .32*Math.sin(phase);
-  const tilt = 45 + 8*Math.sin(phase * 2);
-  const roll = .35 + .25*Math.cos(phase);
-  for (let line = -count; line <= count + 1; line++) {
-    const highlight = line > count;
-    const u = highlight ? .12 : line / count;
+  ctx.clearRect(0, 0, w, h);
+  ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+  const cols = Math.min(146, Math.round(canvas.clientWidth / 4.4));
+  const rows = cols < 100 ? 44 : 62;
+  const radius = w/cols * .29;
+  for (let i=0; i<=cols; i++) {
+    const u = i / cols;
+    const hue = 172 + 117*u;
+    ctx.fillStyle = 'hsl('+hue+', 98%, '+(dark ? 65 : 40)+'%)';
+    const fade = Math.min(1, u * 5);
+    const t = u*9.4 + .55*Math.sin(phase);
     ctx.beginPath();
-    for (let step = 0; step <= 480; step++) {
-      const t = step * Math.PI / 240;
-      const a = Math.sin(t);
-      const b = Math.sin(2*t);
-      const depth = Math.cos(t + twist);
-      const px = 310 + 247*a + 43*u*Math.cos(2*t + roll) + 15*x*depth;
-      const py = 200 + 101*b - tilt*a + 54*u*depth + 12*y*Math.cos(t);
-      if (step === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
+    for (let j=0; j<rows; j++) {
+      const v = j/(rows-1) - .5;
+      const px = (u*1.18 - .09 + v*.14 + x*.035*v)*w;
+      const wave = Math.sin(t + 3.8*v + phase)*.155 +
+                   Math.cos(4*u + 6*v - phase)*.078;
+      const py = (.6 - .26*u + wave + v*(.21 + .23*u) + .08*y*v)*h;
+      const r = radius * (.75 + v*.85 + .22*Math.cos(t+v*6));
+      ctx.moveTo(px+r,py);
+      ctx.arc(px,py,r,0,Math.PI*2);
     }
-    ctx.strokeStyle = highlight ? thread : gradient;
-    ctx.lineWidth = highlight ? 1.8 : dark ? 1.5 : .94;
-    ctx.globalAlpha = highlight ? 1 : dark ? .85 : .78;
-    ctx.setLineDash(dark && !highlight ? [1.3, 2.4] : []);
-    ctx.stroke();
+    ctx.globalAlpha = fade * (dark ? .92 : .78);
+    ctx.fill();
   }
+  if (dark) {
+    ctx.globalAlpha = .8;
+    ctx.filter = 'blur('+Math.round(radius*3)+'px)';
+    ctx.drawImage(canvas,0,0);
+    ctx.filter = 'none';
+  }
+  ctx.globalAlpha = 1;
 }
 
 function resize() {
-  canvas.width = Math.round(canvas.clientWidth * Math.min(2, devicePixelRatio));
-  canvas.height = Math.round(canvas.width / 1.55);
+  const ratio = Math.min(2, devicePixelRatio);
+  canvas.width = Math.round(canvas.clientWidth * ratio);
+  canvas.height = Math.round(canvas.clientHeight * ratio);
   draw();
 }
 function animate(now) {
@@ -82,7 +86,7 @@ function animate(now) {
   const following = Math.abs(targetX-x) + Math.abs(targetY-y) > .005;
   if (!following && lastTime !== null && elapsed < 32) return;
   lastTime = now;
-  // One gentle twist every 20 seconds, independent of pointer movement.
+  // One wave cycle every 20 seconds, independent of pointer movement.
   phase = (phase + elapsed * Math.PI / 10000) % (2 * Math.PI);
   const ease = 1 - Math.exp(-elapsed / 130);
   x += (targetX - x) * ease;
@@ -118,15 +122,15 @@ function applyTheme(value) {
   root.dataset.theme = value;
   theme.setAttribute('aria-label', value === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   const styles = getComputedStyle(root);
-  [ink, thread, end] = ['--ink','--thread','--end'].map(key => styles.getPropertyValue(key).trim());
+
   document.querySelector('meta[name="theme-color"]').content = styles.getPropertyValue('--paper').trim();
   resize();
 }
-let initial = 'light';
-try { initial = localStorage.getItem('theme') || initial; } catch {}
+let initial = 'dark';
+try { initial = localStorage.getItem('wave-theme') || initial; } catch {}
 applyTheme(initial);
 theme.onclick = () => {
   applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
-  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  try { localStorage.setItem('wave-theme', root.dataset.theme); } catch {}
 };
 new ResizeObserver(resize).observe(canvas);

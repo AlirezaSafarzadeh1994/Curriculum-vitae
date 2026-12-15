@@ -10,7 +10,7 @@
   <meta property="og:description" content="6+ years in fintech analytics, transaction monitoring, predictive modeling, business intelligence, data warehousing, and KPI dashboards." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/og-card.svg" />
-  <meta name="theme-color" content="#faf7ef" />
+  <meta name="theme-color" content="#050a19" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
@@ -45,7 +45,7 @@
         <a href="#publications">Research</a>
         <a href="#contact">Contact</a>
       </div>
-      <button id="theme" aria-label="Switch to dark mode">
+      <button id="theme" aria-label="Switch to light mode">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.2 9.2 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/></svg>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
       </button>
@@ -54,7 +54,7 @@
   <main id="main">
     <section class="container hero">
       <div>
-        <h1>Alireza <em>Safarzadeh</em></h1>
+        <h1>Alireza <span>Safarzadeh<b>.</b></span></h1>
         <p class="role">Data Scientist &amp; BI Developer</p>
         <p class="intro">I build data warehouses, dashboards, and predictive models for banking and enterprise teams.</p>
         <div class="actions">
@@ -62,27 +62,29 @@
           <a href="#projects">View projects <span>↘</span></a>
         </div>
       </div>
-      <canvas aria-hidden="true"></canvas>
+      <div class="wave"><canvas aria-hidden="true"></canvas></div>
     </section>
 
     <section id="projects" class="container">
-      <h2>Selected <em>projects</em></h2>
+      <h2>Selected projects</h2>
+      <div class="featured">
       <details class="project">
-        <summary><small>01</small><strong>Switch & Core Banking Reliability Analytics</strong><span class="preview" aria-hidden="true"></span></summary>
+        <summary><small>01</small><strong>Banking Reliability Analytics</strong><span class="preview" aria-hidden="true"></span></summary>
         <div class="description">
           <div class="date">2019 - Dec 2025</div>
-          <p>Analyzed switch and core banking logs to measure uptime, downtime, outage frequency, failure patterns, availability, MTTR, MTTF, and transaction impact.</p>
+          <p>Analyzed banking switch and core banking logs to measure uptime, downtime, outage frequency, failure patterns, availability, MTTR, MTTF, and transaction impact.</p>
           <div class="tags"><span>Reliability</span><span>ETL</span><span>SLA</span></div>
         </div>
       </details>
       <details class="project">
-        <summary><small>02</small><strong>ISEPS: Customer Churn Prediction</strong><span class="preview" aria-hidden="true"></span></summary>
+        <summary><small>02</small><strong>Customer Churn Prediction</strong><span class="preview" aria-hidden="true"></span></summary>
         <div class="description">
           <div class="date">2024 - 2025</div>
-          <p>Built a stacked ensemble using RF, GBM, LightGBM, and CatBoost with engineered RFM, engagement, and anomaly features, improving F1-score to 95%.</p>
+          <p>For ISEPS, I built a stacked ensemble using RF, GBM, LightGBM, and CatBoost with engineered RFM, engagement, and anomaly features, improving F1-score to 95%.</p>
           <div class="tags"><span>Churn</span><span>SHAP</span><span>ADASYN</span></div>
         </div>
       </details>
+      </div>
       <details class="project">
         <summary><small>03</small><strong>Brain Tumor Segmentation with Multi-Model Fusion</strong><span class="preview" aria-hidden="true"></span></summary>
         <div class="description">
@@ -231,7 +233,7 @@
             <h3>M.Sc. Electrical Engineering (Control)</h3>
             <p class="muted">University of Tehran · Sep 2018 - Feb 2022 · Tehran, Iran</p>
             <p>Thesis: Optimizing False Alarms in Automated Teller Machines (ATMs) with Data Fusion Methods.</p>
-            <p>Industry partner Pulseware Co.</p>
+            <p>In partnership with Pulseware Co.</p>
           </article>
           <article class="education-card">
             <h3>B.Sc. Electrical Engineering (Control)</h3>
